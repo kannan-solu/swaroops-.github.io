@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swaroops Parlor</title>
+<meta name="claude:search" content="A one-page website for Swaroops Parlor, a beauty parlor on Moganur Road, Namakkal. Visitors browse makeup, skin, nail, waxing, hair and saree folding services, pick the ones they want and send a booking request on WhatsApp. Deep plum and gold, with a lit vanity mirror.">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a1041;--text:#fff1dc;--card:#38092f;--line:#8a4a7d;--gold:#f7b80a;--ink:#270520;--glow:#ffe38a;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#360a2f;--card:#461040;--line:#74386a}}
+:root[data-theme="dark"]{--bg:#360a2f;--card:#461040;--line:#74386a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 Quicksand,system-ui,sans-serif}
+h1,h2{font-family:'Berkshire Swash',Georgia,serif;font-weight:400;line-height:1.15}
+header{background:var(--ink);color:var(--glow);text-align:center;padding:2.5rem 1rem 3rem}
+.mirror{max-width:30rem;margin:0 auto 2rem;padding:14px;border-radius:15rem 15rem 1rem 1rem;border:12px dotted var(--glow);filter:drop-shadow(0 0 10px var(--gold))}
+.glass{border:3px solid var(--gold);border-radius:14rem 14rem .5rem .5rem;padding:5rem 1rem 2.5rem;background:linear-gradient(160deg,#6b1a5c,#270520 55%,#541349)}
+h1{font-size:clamp(2.4rem,11vw,4rem);color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font:600 1.05rem Quicksand,sans-serif;padding:.8rem 1.8rem;border-radius:3rem;text-decoration:none;border:0;cursor:pointer}
+main{max-width:62rem;margin:auto;padding:0 1.2rem}
+section{padding:3rem 0 0}
+h2{font-size:2rem;margin-bottom:.4rem}
+.menu{columns:17rem;column-gap:2.5rem;margin-top:1.5rem}
+.group{break-inside:avoid;margin-bottom:2rem}
+h3{border-bottom:3px double var(--gold);padding-bottom:.3rem;margin-bottom:.4rem}
+.s{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.65rem .5rem;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.s::after{content:"+";font-weight:600}
+.s[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.s[aria-pressed="true"]::after{content:"✓"}
+.book{background:var(--card);border:2px solid var(--gold);border-radius:1.2rem;padding:1.5rem;max-width:34rem;margin:auto}
+label{display:block;font-weight:600;margin-top:1rem}
+input,textarea{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--text)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#chosen{margin:1rem 0;font-weight:600}
+#msg{min-height:1.6rem;margin-top:.5rem}
+footer{background:var(--ink);color:var(--glow);text-align:center;padding:2rem 1rem;margin-top:3rem}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <div class="mirror"><div class="glass">
+    <h1>Swaroops Parlor</h1>
+    <p>Bridal makeup, skin care, nails and hair, all in one place.</p>
+    <p>Moganur Road, Namakkal</p>
+  </div></div>
+  <a class="btn" href="#book">Book on WhatsApp</a>
+</header>
+<main>
+  <section id="services">
+    <h2>Our services</h2>
+    <p>Tap the services you want, then send your booking below.</p>
+    <div class="menu" id="menu"></div>
+  </section>
+  <section id="book">
+    <div class="book">
+      <h2>Book your visit</h2>
+      <p id="chosen" aria-live="polite">No services selected yet.</p>
+      <label for="name">Your name</label><input id="name" autocomplete="name">
+      <label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel">
+      <label for="date">Preferred date</label><input id="date" type="date">
+      <label for="time">Preferred time</label><input id="time" type="time">
+      <label for="note">Anything else? (optional)</label><textarea id="note" rows="3"></textarea>
+      <p style="margin-top:1.2rem"><a class="btn" id="send" href="https://wa.me/918870907748" target="_blank" rel="noopener">Send booking on WhatsApp</a></p>
+      <p id="msg" role="alert"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <h2>Swaroops Parlor</h2>
+  <p>Kontichitipatti, near Pargalath Hospital,<br>Moganur Road, Namakkal</p>
+  <p>Call: <a href="tel:+918870907748">+91 88709 07748</a></p>
+  <p>WhatsApp: <a href="https://wa.me/918870907748" target="_blank" rel="noopener">+91 88709 07748</a></p>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=Kontichitipatti+Moganur+Road+Namakkal" target="_blank" rel="noopener">Find us on Google Maps</a></p>
+</footer>
+<script>
+const data={
+"Makeup":["HD makeup","Bridal makeup","Party makeup","3D makeup","Reception looks"],
+"Face and skin":["Threading","Facial","Face therapy","Tan removal"],
+"Hands, feet and waxing":["Manicure","Pedicure","Pedicure therapy","Pedicure spa","Waxing"],
+"Hair":["Hair spa","Hair spa therapy","Keratin","Hair smoothing","Hair straightening"],
+"Draping":["Saree folding"]};
+const $=id=>document.getElementById(id), picked=new Set();
+for(const [title,list] of Object.entries(data)){
+  const g=document.createElement("div");g.className="group";
+  g.innerHTML="<h3>"+title+"</h3>";
+  list.forEach(name=>{
+    const b=document.createElement("button");b.type="button";b.className="s";b.textContent=name;b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{picked.has(name)?picked.delete(name):picked.add(name);b.setAttribute("aria-pressed",picked.has(name));$("chosen").textContent=picked.size?"Selected: "+[...picked].join(", "):"No services selected yet.";$("msg").textContent=""};
+    g.append(b);
+  });
+  $("menu").append(g);
+}
+$("send").addEventListener("click",e=>{
+  const name=$("name").value.trim(), phone=$("phone").value.trim();
+  if(!name||!phone||!picked.size){e.preventDefault();$("msg").textContent="Add your name, phone number and at least one service.";return}
+  const text=["Booking request for Swaroops Parlor","Name: "+name,"Phone: "+phone,"Services: "+[...picked].join(", "),"Date: "+($("date").value||"Not chosen"),"Time: "+($("time").value||"Not chosen"),$("note").value.trim()&&"Note: "+$("note").value.trim()].filter(Boolean).join("\n");
+  $("send").href="https://wa.me/918870907748?text="+encodeURIComponent(text);
+  $("msg").textContent="Opening WhatsApp. Press send there to finish your booking.";
+});
+</script>
+</body>
+</html>
